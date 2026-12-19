@@ -43,19 +43,21 @@ Output: false
 ## Solution
 
 **Language:** Java  
-**Runtime:** 0 ms  
-**Memory:** 41.7 MB  
-**Submitted:** 2026-12-19T17:20:50.206Z  
+**Runtime:** 1 ms (beats 96.58%)  
+**Memory:** 42.6 MB (beats 14.01%)  
+**Submitted:** 2026-12-19T17:21:37.141Z  
 
 ```java
 class Solution {
     public boolean isSubsequence(String s, String t) {
         int m=s.length();
         int n=t.length();
+        if(m==0)return true;
         int i=0;
         for(int j=0;j<n;j++){
             if(t.charAt(j)==s.charAt(i)){
                 i++;
+                if(i==m)return true;
             }
         }
         if(i==m)return true;
