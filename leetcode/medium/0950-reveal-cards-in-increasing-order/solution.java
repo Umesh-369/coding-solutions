@@ -1,25 +1,26 @@
+
 class Solution {
     public int[] deckRevealedIncreasing(int[] deck) {
+
         Arrays.sort(deck);
-        int n=deck.length;
-        ArrayDeque<Integer> q=new ArrayDeque<>();
-        for(int i=0;i<n;i++)q.offerLast(i);
-        int[] res=new int[n];
 
-     for(int i=0;i<n;i++){
-      int card=deck[i];
-         if(!q.isEmpty()){
-          int ind=q.pollFirst();
-          res[ind]=card;
-           }
+        Deque<Integer> dq = new ArrayDeque<>();
 
-         if(!q.isEmpty()){
-            int in=q.pollFirst();
-            q.offerLast(in);
-         }
-     }
-     return res;
+        for (int i = deck.length - 1; i >= 0; i--) {
 
+            if (!dq.isEmpty()) {
+                dq.addFirst(dq.removeLast());
+            }
 
+            dq.addFirst(deck[i]);
+        }
+
+        int[] ans = new int[deck.length];
+
+        for (int i = 0; i < deck.length; i++) {
+            ans[i] = dq.removeFirst();
+        }
+
+        return ans;
     }
 }
