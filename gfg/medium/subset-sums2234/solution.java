@@ -1,23 +1,25 @@
 class Solution {
-   
-   public void func(int ind,int sum,int[] arr,int n,ArrayList<Integer> subset){
-       
-     if(ind==n){
-         subset.add(sum);
-         return ;
-     }    
-     
-     func(ind+1,sum+arr[ind],arr,n,subset);
-     
-     func(ind+1,sum,arr,n,subset);
-   }
-   
     public ArrayList<Integer> subsetSums(int[] arr) {
         // code here
-        ArrayList<Integer> subset=new ArrayList<>();
-        func(0,0,arr,arr.length,subset);
-        Collections.sort(subset);
-        
-        return subset;
+        int n=arr.length;
+        ArrayList<Integer> li=new ArrayList<>();
+        solve(0,arr,0,li);
+        return li;
+    }
+    
+    
+    
+public void solve(int i,int[] arr,int sum,ArrayList<Integer> li){
+      
+      if(i==arr.length){
+          li.add(sum);
+          return ;
+      }   
+      
+   
+      solve(i+1,arr,sum+arr[i],li);
+
+      solve(i+1,arr,sum,li);
+      
     }
 }
