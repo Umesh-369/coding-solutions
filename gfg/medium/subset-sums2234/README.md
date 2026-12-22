@@ -4,24 +4,19 @@
 
 ## Problem
 
-Given an array  **`arr`** of integers, return the sums of all subsets in the list.  Return the sums in any order.
+Given an array **`arr`** of integers, return the sums of all subsets in the list.  Return the sums in any order.
 
-**Examples:
-**
+ **Examples:** 
 
 ```
 Input: arr[] = [2, 3]
 Output: [0, 2, 3, 5]
 Explanation: When no elements are taken then Sum = 0. When only 2 is taken then Sum = 2. When only 3 is taken then Sum = 3. When elements 2 and 3 are taken then Sum = 2+3 = 5.
-```
-
-```
+``` ```
 Input: arr[] = [1, 2, 1]
 Output: [0, 1, 1, 2, 2, 3, 3, 4]
 Explanation: The possible subset sums are 0 (no elements), 1 (either of the 1's), 2 (the element 2), and their combinations.
-```
-
-```
+``` ```
 Input: arr[] = [5, 6, 7]
 Output: [0, 5, 6, 7, 11, 12, 13, 18]
 Explanation: The possible subset sums are 0 (no elements), 5, 6, 7, and their combinations.
@@ -30,32 +25,34 @@ Explanation: The possible subset sums are 0 (no elements), 5, 6, 7, and their co
 ## Solution
 
 **Language:** Java  
-**Runtime:** N/A  
+**Runtime:** 0.66 s  
 **Memory:** N/A  
-**Submitted:** 2026-09-17T13:31:40.249Z  
+**Submitted:** 2026-12-22T16:03:14.942Z  
 
 ```java
 class Solution {
-   
-   public void func(int ind,int sum,int[] arr,int n,ArrayList<Integer> subset){
-       
-     if(ind==n){
-         subset.add(sum);
-         return ;
-     }    
-     
-     func(ind+1,sum+arr[ind],arr,n,subset);
-     
-     func(ind+1,sum,arr,n,subset);
-   }
-   
     public ArrayList<Integer> subsetSums(int[] arr) {
         // code here
-        ArrayList<Integer> subset=new ArrayList<>();
-        func(0,0,arr,arr.length,subset);
-        Collections.sort(subset);
-        
-        return subset;
+        int n=arr.length;
+        ArrayList<Integer> li=new ArrayList<>();
+        solve(0,arr,0,li);
+        return li;
+    }
+    
+    
+    
+public void solve(int i,int[] arr,int sum,ArrayList<Integer> li){
+      
+      if(i==arr.length){
+          li.add(sum);
+          return ;
+      }   
+      
+   
+      solve(i+1,arr,sum+arr[i],li);
+
+      solve(i+1,arr,sum,li);
+      
     }
 }
 ```
